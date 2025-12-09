@@ -1,0 +1,75 @@
+.app-container { min-height:100vh; padding:22px; box-sizing:border-box; }
+.layout { display:grid; grid-template-columns: 1fr; gap:20px; max-width:1200px; margin:18px auto 0 auto; }
+
+/* large layout: sidebar + main */
+@media(min-width: 980px) {
+	.layout { grid-template-columns: 260px 1fr; align-items:start; }
+}
+
+.card{
+	background: var(--card-bg);
+	padding: 18px;
+	border-radius: 16px;
+	box-shadow: 0 12px 40px rgba(2,6,23,0.08);
+	margin-bottom: 16px;
+	border: 1px solid rgba(0,0,0,0.06);
+	backdrop-filter: blur(6px) saturate(120%);
+}
+
+.avatar{ width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid rgba(0,0,0,0.06); box-shadow: 0 8px 30px rgba(16,24,40,0.06); }
+
+table{ width:100%; border-collapse:collapse; }
+th, td{ padding:10px; border-bottom:1px solid rgba(0,0,0,0.06); text-align:left; }
+th{ font-weight:600; color:var(--muted); }
+
+.flex { display:flex; }
+.flex-col { display:flex; flex-direction:column; }
+.gap-6 { gap:16px; }
+.mx-auto { margin-left:auto; margin-right:auto; }
+
+.card-header { display:flex; align-items:center; gap:12px; }
+.profile-card .meta { display:flex; flex-direction:column; gap:6px; }
+.profile-card h2 { margin:0; font-size:1.25rem; }
+.profile-card p { margin:0; color:var(--muted); }
+
+.edit-form input, .edit-form textarea { width:100%; padding:10px; border:1px solid rgba(0,0,0,0.08); border-radius:8px; background:transparent; color:inherit; }
+.edit-form .msg { text-align:center; padding:8px; border-radius:8px; }
+
+.chart-card { padding:12px; }
+.chart-wrap { width:100%; height:280px; }
+
+.performance-card .bar { height:12px; border-radius:8px; overflow:hidden; }
+
+.btn { padding:8px 12px; border-radius:10px; border:none; cursor:pointer; background:linear-gradient(90deg,var(--accent),var(--accent-2)); box-shadow: 0 8px 20px rgba(109,40,217,0.12); }
+
+/* Header */
+.app-header { display:flex; align-items:center; justify-content:space-between; max-width:1200px; margin:0 auto; gap:12px; }
+.app-title { display:flex; align-items:center; gap:12px; font-weight:700; font-size:1.1rem; }
+.app-title .logo { width:40px; height:40px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:inline-flex; align-items:center; justify-content:center; color:white; font-weight:800; box-shadow:0 8px 24px rgba(109,40,217,0.12); }
+
+/* Sidebar stats */
+.sidebar { display:flex; flex-direction:column; gap:14px; }
+.stat-card { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7)); border:1px solid rgba(0,0,0,0.04); }
+.theme-dark .stat-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+.theme-dark .card { border: 1px solid rgba(255,255,255,0.06); }
+.stat-left { display:flex; gap:12px; align-items:center; }
+.stat-icon { width:44px; height:44px; border-radius:10px; display:grid; place-items:center; font-size:1.1rem; color:white; box-shadow: 0 8px 20px rgba(16,24,40,0.06); }
+.stat-value { font-weight:800; font-size:1.05rem; }
+.stat-label { color:var(--muted); font-size:0.85rem; }
+
+/* make inputs and table fit within glass cards */
+.edit-form input, .edit-form textarea { width:100%; padding:10px; border:1px solid rgba(0,0,0,0.06); border-radius:10px; background:transparent; color:inherit; }
+
+.attendance-table input { width:100%; padding:10px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); }
+
+.chart-wrap { width:100%; height:320px; }
+
+.performance-card .bar { height:14px; border-radius:10px; overflow:hidden; }
+
+/* Progress bar styles used in attendance table */
+.progress-outer { background: rgba(0,0,0,0.06); border-radius: 8px; height: 12px; overflow: hidden; }
+.progress-inner { height: 12px; background: linear-gradient(90deg, #16a34a, #4ade80); border-radius: 8px 0 0 8px; transition: width 360ms ease; }
+
+.attendance-table table thead th { text-transform: uppercase; font-size: 12px; letter-spacing: 0.6px; }
+.attendance-table table tr:hover { background: rgba(0,0,0,0.02); }
+.attendance-table table td { vertical-align: middle; }
